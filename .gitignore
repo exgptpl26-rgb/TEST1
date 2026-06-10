@@ -1,0 +1,39 @@
+# Private secrets
+config/private.secrets.env
+
+# Local Python environments and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime / logs / diagnostics
+runtime/
+*.log
+
+# Generated outputs and backups
+backups/
+portal_outputs/
+export_files/
+evidence/raw/
+
+# Local databases and SQLite sidecars
+data/business_violation.sqlite
+data/business_violation.sqlite-shm
+data/business_violation.sqlite-wal
+
+# User-generated workbooks and intake payloads
+data/INPUT_USER/00_MASTER_WORKFLOW/*.xlsx
+data/INPUT_USER/MS_BOOK__*/
+data/upload_archive/
+data/upload_batches/
+data/upload_failed/
+data/upload_inbox/
+data/upload_manifest/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "comment_guide": [
+    "Codebook nay dung de ma hoa action, option, field, button tren portal.",
+    "User co the nhap ma ngan thay vi ten field dai.",
+    "Moi code phai on dinh du de sua selector/flow ma khong doi cach user nhap.",
+    "Neu selector chua xac nhan, de selector la pending_confirm va selector_status la needs_mapping."
+  ],
+  "glossary": {
+    "ACTION_CODE": {
+      "label_vi": "Ma hanh dong",
+      "label_en": "Action code",
+      "meaning_vi": "Ma cap cao cho 1 nghiep vu tren portal.",
+      "portal_example": "ADD_VIO"
+    },
+    "VARIANT_CODE": {
+      "label_vi": "Ma bien the",
+      "label_en": "Variant code",
+      "meaning_vi": "Ma cho 1 truong hop con sau khi chon field cha tren portal.",
+      "portal_example": "VIO01"
+    },
+    "CASE_CODE": {
+      "label_vi": "Ma truong hop",
+      "label_en": "Case code",
+      "meaning_vi": "Ma viet tat cua text tren field cha/variant gate, dung lam branch trong ROOT -> BRANCH -> LEAF.",
+      "portal_example": "VPTH"
+    },
+    "FIELD_CODE": {
+      "label_vi": "Ma truong ky thuat",
+      "label_en": "Field code",
+      "meaning_vi": "Ma cua field can chon, can dien, can review tren portal.",
+      "portal_example": "VIO_BASIS"
+    },
+    "REGION_CODE": {
+      "label_vi": "Ma vung nhap",
+      "label_en": "Input region code",
+      "meaning_vi": "Ma ngan cho khung nhap user thay tren portal; tool resolve dung field ky thuat va selector.",
+      "portal_example": "VIO_TXT_01"
+    },
+    "BUTTON_CODE": {
+      "label_vi": "Ma nut thao tac",
+      "label_en": "Button code",
+      "meaning_vi": "Ma cua nut can bam.",
+      "portal_example": "VIO_SAVE"
+    },
+    "VARIANT_GATE": {
+      "label_vi": "Cong bien the",
+      "label_en": "Variant gate",
+      "meaning_vi": "Field cha; chon xong moi hien dung cac field con.",
+      "portal_example": "VIO_CASE"
+    }
+  },
+  "case_code_standards": {
+    "VPTH": {
+      "label_vi": "Vi pham thu hoi",
+      "source_text_vi": "V/v vi pham cua doanh nghiep thuoc truong hop thu hoi GCN DKDN",
+      "note_vi": "Nhom cha; neu field cha co 2 option node ky thuat trung label thi dung VPTH_01/VPTH_02."
+    },
+    "VPTH_01": {
+      "label_vi": "Vi pham thu hoi - option 1",
+      "source_text_vi": "V/v vi pham cua doanh nghiep thuoc truong hop thu hoi GCN DKDN",
+      "technical_node_type": "duplicate_option_node",
+      "technical_node_index": 1,
+      "portal_option_value": "01",
+      "variant_signature": "confirmed_option_01_current_add_vio_layout"
+    },
+    "VPTH_02": {
+      "label_vi": "Vi pham thu hoi theo quyet dinh Toa an - option 2",
+      "source_text_vi": "V/v vi pham cua doanh nghiep thuoc truong hop thu hoi GCN DKDN",
+      "technical_node_type": "duplicate_option_node",
+      "technical_node_index": 2,
+      "business_alias": "VPTH_TA",
+      "user_summary_code": "ADD_VIO_VPTH_TA_090",
+      "portal_option_value": "90",
+      "variant_signature": "confirmed_option_pending_variant",
+      "note_vi": "VPTH_02 chinh la VPTH_TA theo business alias; can uu tien xac nhan bang artifact compare 01/90 va basis option."
+    },
+    "VPTH_TA": {
+      "label_vi": "Vi pham thu hoi theo quyet dinh Toa an",
+      "source_text_vi": "Theo quyet dinh cua Toa an",
+      "parent_case_code": "VPTH",
+      "technical_case_code": "VPTH_02",
+      "portal_option_value": "90",
+      "user_summary_code": "ADD_VIO_VPTH_TA_090",
+      "note_vi": "User-facing alias cua VPTH_02; automation resolve ve technical node value=90. Dau hieu xac nhan manh nhat la VIO_BASIS chi con option Toa an."
+    },
+    "CBK": {
+      "label_vi": "Canh bao khac",
+      "source_text_vi": "Canh bao khac"
+    },
+    "YCDNBC": {
+      "label_vi": "Yeu cau doanh nghiep bao cao",
+      "source_text_vi": "Yeu cau doanh nghiep bao cao"
+    },
+    "THUHOI": {
+      "label_vi": "Thu hoi",
+      "source_text_vi": "Thu hoi"
+    }
+  },
+  "duplicate_case_text_rule": {
+    "rule_vi": "Neu field cha co 2 option node ky thuat giong label/ten hien thi nhung la 2 dong rieng, khong dung ma cha truc tiep. Them hau to _01, _02 theo technical_node_index va bat buoc map portal_option_value + variant_signature."
+  },
+  "actions": {
+    "ADD_VIO": {
+      "label_vi": "Them thong bao vi pham",
+      "label_en": "Add Violation Notice",
+      "portal_text_exact": "Thêm vi phạm",
+      "user_hint_vi": "Dung khi can tao moi 1 thong bao vi pham cho doanh nghiep.",
+      "when_to_use": "Khi nghiep vu la them vi pham, khong phai canh bao hay thu hoi.",
+      "memory_tag": "ADD_VIO = Them vi pham",
+      "user_short_codes": [
+        "ADD_VIO",
+        "VIO_ADD"
+      ],
+      "variant_gate": {
+        "field_code": "VIO_CASE",
+        "label_vi": "Truong hop vi pham",
+        "label_en": "Violation case",
+        "portal_text_exact": "Trường hợp Vi phạm",
+        "user_hint_vi": "Day la field cha, chon xong moi hien dung cac field con.",
+        "input_kind": "select_element",
+        "selector": "pending_confirm",
+        "selector_status": "needs_mapping"
+      },
+      "variants": [
+        {
+          "variant_code": "VIO01",
+          "case_code": "VPTH_01",
+          "label_vi": "v/v vi pham cua doanh nghiep thuoc truong hop phai thu hoi GCN DKDN",
+          "label_en": "Violation case requiring enterprise registration certificate revocation",
+          "portal_text_exact": "v/v vi phạm của doanh nghiệp thuộc trường hợp phải thu hồi GCN ĐKDN",
+          "user_hint_vi": "Chon variant nay khi vi pham dan den truong hop phai thu hoi GCN DKDN.",
+          "when_to_use": "Dung cho nhom vi pham lien quan thu hoi giay chung nhan dang ky doanh nghiep.",
+          "memory_tag": "VIO01 = Vi pham dan den thu hoi GCN DKDN",
+          "user_short_codes": [
+            "VIO01",
+            "REVOKE_CASE"
+          ],
+          "notes_vi": "Variant da quan sat tren portal that ngay 2026-05-22.",
+          "required_field_codes": [
+            "VIO_CASE",
+            "VIO_BASIS",
+            "VIO_START_DATE",
+            "VIO_END_DATE",
+            "VIO_ALERT_DATE"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "field_code": "VIO_CASE",
+          "label_vi": "Truong hop vi pham",
+          "label_en": "Violation case",
+          "portal_text_exact": "Trường hợp Vi phạm",
+          "user_hint_vi": "Field cha de chon loai vi pham.",
+          "input_kind": "select_element",
+          "field_group": "variant_gate",
+          "field_role": "parent_field",
+          "recommended_usage": "chon truoc de mo dung layout field con",
+          "selector": "pending_confirm",
+          "selector_status": "needs_mapping",
+          "required": true,
+          "parent_role": "variant_gate"
+        },
+        {
+          "field_code": "VIO_BASIS",
+          "label_vi": "Can cu vi pham",
+          "label_en": "Violation basis",
+          "portal_text_exact": "Căn cứ Vi phạm",
+          "user_hint_vi": "Field chon can cu phap ly/nguon can cu cho vi pham.",
+          "input_kind": "select_element",
+          "field_group": "legal_basis",
+          "field_role": "child_select_field",
+          "recommended_usage": "chon can cu phu hop sau khi da chon variant",
+          "selector": "pending_confirm",
+          "selector_status": "needs_mapping",
+          "required": true,
+          "visible_when_variant_codes": [
+            "VIO01"
+          ]
+        },
+        {
+          "field_code": "VIO_START_DATE",
+          "label_vi": "Ngay bat dau thoi han",
+          "label_en": "Start date",
+          "portal_text_exact": "Ngày bắt đầu thời hạn",
+          "user_hint_vi": "Ngay bat dau hieu luc cua moc thoi han vi pham.",
+          "input_kind": "date_input_element",
+          "field_group": "date_range",
+          "field_role": "required_date",
+          "recommended_usage": "dien moc bat dau hieu luc",
+          "selector": "pending_confirm",
+          "selector_status": "needs_mapping",
+          "required": true,
+          "visible_when_variant_codes": [
+            "VIO01"
+          ]
+        },
+        {
+          "field_code": "VIO_END_DATE",
+          "label_vi": "Ngay ket thuc thoi han",
+          "label_en": "End date",
+          "portal_text_exact": "Ngày kết thúc thời hạn",
+          "user_hint_vi": "Ngay ket thuc cua moc thoi han vi pham.",
+          "input_kind": "date_input_element",
+          "field_group": "date_range",
+          "field_role": "required_date",
+          "recommended_usage": "dien moc ket thuc hieu luc",
+          "selector": "pending_confirm",
+          "selector_status": "needs_mapping",
+          "required": true,
+          "visible_when_variant_codes": [
+            "VIO01"
+          ]
+        },
+        {
+          "field_code": "VIO_ALERT_DATE",
+          "label_vi": "Ngay canh bao tren he thong",
+          "label_en": "System alert date",
+          "portal_text_exact": "Ngày cảnh báo trên hệ thống",
+          "user_hint_vi": "Ngay hien canh bao/noi dung tren he thong portal.",
+          "input_kind": "date_input_element",
+          "field_group": "system_alert",
+          "field_role": "required_date",
+          "recommended_usage": "dien ngay canh bao hien thi tren he thong",
+          "selector": "pending_confirm",
+          "selector_status": "needs_mapping",
+          "required": true,
+          "visible_when_variant_codes": [
+            "VIO01"
+          ]
+        },
+        {
+          "field_code": "VIO_SOURCE_TEXT",
+          "label_vi": "Can cu",
+          "label_en": "Legal/source basis text",
+          "portal_text_exact": "Can cu",
+          "user_hint_vi": "Khung nhap can cu chi tiet.",
+          "input_kind": "textarea_element",
+          "field_group": "required_text",
+          "field_role": "required_text_input",
+          "recommended_usage": "copy/nhap can cu",
+          "selector": "pending_confirm",
+          "selector_status": "needs_mapping",
+          "required": true,
+          "visible_when_variant_codes": [
+            "VIO01"
+          ],
+          "region_code": "VIO_TXT_01",
+          "region_label_vi": "CanCu_CELL_01",
+          "region_label_en": "Cell 01",
+          "user_short_codes": [
+            "VIO_TXT_01",
+            "CanCu_CELL_01",
+            "CELL_01",
+            "KHUNG_VIO_01",
+            "K1",
+            "TXT1"
+          ]
+        },
+        {
+          "field_code": "VIO_REASON_TEXT",
+          "label_vi": "Ly do/Yeu cau bao cao cu the",
+          "label_en": "Reason / Specific reporting request",
+          "portal_text_exact": "Ly do/Yeu cau bao cao cu the",
+          "user_hint_vi": "Khung nhap ly do vi pham/yeu cau bao cao cu the.",
+          "input_kind": "textarea_element",
+          "field_group": "required_text",
+          "field_role": "required_text_input",
+          "recommended_usage": "copy/nhap ly do",
+          "selector": "pending_confirm",
+          "selector_status": "needs_mapping",
+          "required": true,
+          "visible_when_variant_codes": [
+            "VIO01"
+          ],
+          "region_code": "VIO_TXT_02",
+          "region_label_vi": "LyDo_CELL_02",
+          "region_label_en": "Cell 02",
+          "user_short_codes": [
+            "VIO_TXT_02",
+            "LyDo_CELL_02",
+            "CELL_02",
+            "KHUNG_VIO_02",
+            "K2",
+            "TXT2"
+          ]
+        },
+        {
+          "field_code": "VIO_DECISION_TEXT",
+          "label_vi": "Noi dung",
+          "label_en": "Content",
+          "portal_text_exact": "Noi dung",
+          "user_hint_vi": "Khung nhap noi dung thong bao chinh.",
+          "input_kind": "textarea_element",
+          "field_group": "required_text",
+          "field_role": "required_text_input",
+          "recommended_usage": "copy/nhap noi dung",
+          "selector": "pending_confirm",
+          "selector_status": "needs_mapping",
+          "required": true,
+          "visible_when_variant_codes": [
+            "VIO01"
+          ],
+          "region_code": "VIO_TXT_03",
+          "region_label_vi": "NoiDung_CELL_03",
+          "region_label_en": "Cell 03",
+          "user_short_codes": [
+            "VIO_TXT_03",
+            "NoiDung_CELL_03",
+            "CELL_03",
+            "KHUNG_VIO_03",
+            "K3",
+            "TXT3"
+          ]
+        },
+        {
+          "field_code": "VIO_RECEIVED_TEXT",
+          "label_vi": "Noi nhan",
+          "label_en": "Recipients",
+          "portal_text_exact": "Noi nhan",
+          "user_hint_vi": "Khung nhap noi nhan/noi luu.",
+          "input_kind": "textarea_element",
+          "field_group": "optional_text",
+          "field_role": "optional_text_input",
+          "recommended_usage": "copy/nhap noi nhan",
+          "selector": "pending_confirm",
+          "selector_status": "needs_mapping",
+          "required": false,
+          "visible_when_variant_codes": [
+            "VIO01"
+          ],
+          "region_code": "VIO_TXT_04",
+          "region_label_vi": "NoiNhan_CELL_04",
+          "region_label_en": "Cell 04",
+          "user_short_codes": [
+            "VIO_TXT_04",
+            "NoiNhan_CELL_04",
+            "CELL_04",
+            "KHUNG_VIO_04",
+            "K4",
+            "TXT4"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "button_code": "VIO_SAVE",
+          "label_vi": "Luu thong tin",
+          "label_en": "Save information",
+          "portal_text_exact": "Lưu thông tin",
+          "user_hint_vi": "Nut cuoi form de ghi du lieu cua ADD_VIO.",
+          "when_to_use": "Chi bam sau khi da review dung variant, can cu, ngay thang va cac field bat buoc.",
+          "memory_tag": "VIO_SAVE = Nut luu cuoi form ADD_VIO",
+          "button_kind": "live_write_action_button",
+          "selector": "pending_confirm",
+          "selector_status": "needs_mapping",
+          "notes_vi": "Can xac nhan tren portal that xem day la save draft hay live write."
+        }
+      ]
+    }
+  }
+}

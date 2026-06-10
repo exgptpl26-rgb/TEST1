@@ -1,0 +1,50 @@
+{
+  "version": "2026-05-29",
+  "purpose": "Legacy/helper only. Current portal finding: ADD_VIO has fixed lane-level START_DATE/END_DATE/ALERT_DATE fields; do not use contextual VIO date rules unless portal behavior changes.",
+  "default_rule_code": "PORTAL_DEFAULT",
+  "date_format": "dd/MM/yyyy",
+  "rules": {
+    "PORTAL_DEFAULT": {
+      "label_vi": "Giữ ngày mặc định trên portal",
+      "label_en": "Keep portal default dates",
+      "description_vi": "Không tự sinh start/due/alert. Worker chỉ điền ngày nếu user đã nhập rõ trong workbook.",
+      "start_date": {"source": "manual_or_blank"},
+      "due_date": {"source": "manual_or_blank"},
+      "alert_date": {"source": "manual_or_blank"}
+    },
+    "SOURCE_DATE_PLUS_10": {
+      "label_vi": "Từ ngày nguồn cộng 10 ngày",
+      "label_en": "Source date plus 10 days",
+      "description_vi": "Dùng khi hồ sơ cần tính thời hạn 10 ngày từ ngày nguồn/công văn/quyết định.",
+      "start_date": {"source": "source_date"},
+      "due_date": {"source": "source_date", "add_days": 10},
+      "alert_date": {"source": "source_date"}
+    },
+    "SOURCE_DATE_PLUS_N": {
+      "label_vi": "Từ ngày nguồn cộng N ngày tùy chỉnh",
+      "label_en": "Source date plus custom N days",
+      "description_vi": "Dùng khi từng row có thời hạn riêng. User nhập N tại cột số ngày thời hạn.",
+      "start_date": {"source": "source_date"},
+      "due_date": {"source": "source_date", "add_days_from_field": "violation_term_days_input"},
+      "alert_date": {"source": "source_date"}
+    },
+    "MANUAL_REQUIRED": {
+      "label_vi": "Bắt buộc nhập tay và review",
+      "label_en": "Manual dates required and reviewed",
+      "description_vi": "Không tự tính vì ngữ cảnh pháp lý/nguồn dữ liệu chưa đủ chắc. User phải nhập đủ 3 ngày.",
+      "start_date": {"source": "manual_required"},
+      "due_date": {"source": "manual_required"},
+      "alert_date": {"source": "manual_required"}
+    }
+  },
+  "basis_defaults": {
+    "K6_D69_ND168": "SOURCE_DATE_PLUS_10",
+    "KHAC": "MANUAL_REQUIRED",
+    "QD_TA": "MANUAL_REQUIRED"
+  },
+  "case_defaults": {
+    "VPTH_LDN": "SOURCE_DATE_PLUS_10",
+    "VPTH_01": "SOURCE_DATE_PLUS_10",
+    "VPTH_TA": "MANUAL_REQUIRED"
+  }
+}

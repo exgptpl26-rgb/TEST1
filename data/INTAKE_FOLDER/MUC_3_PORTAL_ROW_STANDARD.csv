@@ -1,0 +1,8 @@
+stt,portal_row_label_vi,portal_row_label_en,agency_short,row_code_internal,codebook_alias,current_status,when_to_use,note
+1,"Ban an, quyet dinh cua Toa an","Court judgment / decision",TOAAN,ATTACH_1792,UP_01,legacy_alias_runtime_resolve,"Khi file thuoc nhom Toa an","Nhap alias nay de worker doi sang runtime attachment id cua session hien tai"
+2,"Van ban cua co quan thi hanh an dan su","Civil enforcement agency document",THIHANHAN,ATTACH_1793,UP_02,legacy_alias_runtime_resolve,"Khi file thuoc nhom Thi hanh an dan su","Nhap alias nay de worker doi sang runtime attachment id cua session hien tai"
+3,"Van ban cua co quan thue","Tax authority document",THUE,ATTACH_1794,UP_03,legacy_alias_runtime_resolve,"Khi file thuoc nhom Co quan thue","Dong duoc dung rat nhieu cho cong van/van ban thue; ADD_VIO se map lai theo runtime row label"
+4,"Van ban cua co quan cong an","Police authority document",CONGAN,ATTACH_1795,UP_04,legacy_alias_runtime_resolve,"Khi file thuoc nhom Co quan cong an","Nhap alias nay de worker doi sang runtime attachment id cua session hien tai"
+5,"Ket luan cua co quan thanh tra","Inspection conclusion",THANHTRA,ATTACH_1796,UP_05,legacy_alias_runtime_resolve,"Khi file thuoc nhom Thanh tra","Nhap alias nay de worker doi sang runtime attachment id cua session hien tai"
+6,"Thong bao vi pham cua Phong Dang ky kinh doanh","Business registration office violation notice",DKKD,ATTACH_1797,UP_06,legacy_alias_runtime_resolve,"Khi file thuoc nhom Phong Dang ky kinh doanh","Nhap alias nay de worker doi sang runtime attachment id cua session hien tai"
+7,"Khac","Other",KHAC,ATTACH_1964,UP_07,legacy_alias_runtime_resolve,"Khi file khong thuoc 6 dong tren","Chi dung dong nay khi khong map duoc vao dong chuyen biet; worker van resolve runtime id"

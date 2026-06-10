@@ -1,0 +1,846 @@
+{
+  "version": 1,
+  "status": "draft_mapping",
+  "comment_guide": [
+    "P2.1 ADD selector map for portal live submit.",
+    "Keep selectors user-readable and business-named.",
+    "Text input user-facing names should prefer the pattern <Meaning>_CELL_XX where live-mapped.",
+    "Click/select/date controls keep technical classes such as variant gate field, child select field, date field, and action button.",
+    "Do not enable live submit until every required selector is confirmed on the real portal.",
+    "If the ASPX portal changes state or selector, stop at checkpoint and mark needs_review."
+  ],
+  "safety": {
+    "live_submit_enabled": false,
+    "requires_human_final_review": true,
+    "retry_min": 3,
+    "retry_max": 5,
+    "retry_strategy": "restart_from_safe_root_then_replay_forward",
+    "avoid_browser_back_forward": true,
+    "fallback_order": [
+      "stop_at_checkpoint",
+      "refresh_from_safe_root",
+      "relogin_if_needed",
+      "manual_review"
+    ]
+  },
+  "lanes": {
+    "ADD_WR": {
+      "label_vi": "Them canh bao",
+      "label_en": "Add Warning",
+      "action_type": "add_alert",
+      "portal_table": "warning_list",
+      "status": "confirmed",
+      "live_submit_enabled": false,
+      "count_rule": "WR +1 | VIO = | REVO =",
+      "last_observed": {
+        "ma_so_dn": "0317120666",
+        "detail_url_pattern": "/Home/DetailEnt/{enterprise_id}",
+        "create_url_pattern": "/EntWarning/Create/{enterprise_id}",
+        "form_selector": "form#create-form",
+        "artifact_dir": "runtime/portal_add_wr_mapper/20260520T163231Z_add_wr_0317120666",
+        "observed_at_utc": "2026-05-20T16:33:22Z",
+        "live_submit_note": "Observed real ADD_WR form with option variants and mapped upload runtime surface for all attachment rows. Keep live disabled until result_verify_gate is confirmed by real post-submit test."
+      },
+      "required_payload_fields": [
+        "ma_so_dn",
+        "tieu_de",
+        "reviewed_warning_count_current",
+        "reviewed_violation_count_current",
+        "reviewed_revocation_count_current",
+        "expected_warning_count_after",
+        "expected_violation_count_after",
+        "expected_revocation_count_after"
+      ],
+      "selectors": {
+        "enterprise_search_input": {
+          "type": "input_element",
+          "selector": "#GDTCodeSearch",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Fill MSDN to open BHS root"
+        },
+        "enterprise_search_button": {
+          "type": "action_button",
+          "selector": "ul.list-info-input-detail > li:nth-of-type(5) > div.row > div.col-md-3:nth-of-type(3) > button.btn",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Click search after MSDN input"
+        },
+        "enterprise_result_name_link": {
+          "type": "clickable_element",
+          "selector": "table.table > tbody > tr > td:nth-of-type(3) > a",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Open enterprise detail root"
+        },
+        "warning_tab_or_section": {
+          "type": "selector_element",
+          "selector": "div.nav-side-menu a:has-text('Cảnh báo')",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Open warning area"
+        },
+        "add_warning_button": {
+          "type": "action_button",
+          "selector": "a.a-btn[href^='/EntWarning/Create/']",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Open add warning form"
+        },
+        "warning_create_form": {
+          "type": "form_element",
+          "selector": "form#create-form",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Main ADD_WR post form; action pattern /EntWarning/Create/{enterprise_id}; multipart form with CSRF token"
+        },
+        "warning_case_select": {
+          "type": "select_element",
+          "selector": "#REV_REASON_TYPE_ID",
+          "required": true,
+          "confirmed": true,
+          "user_label_vi": "TruongHopCanhBao_FIELD",
+          "technical_class": "variant gate field",
+          "purpose": "Select warning case. Options observed: 13=Yeu cau doanh nghiep bao cao, 14=Canh bao khac, 24=Tam ngung/cham dut nganh nghe co dieu kien"
+        },
+        "warning_case_option_variants": {
+          "type": "option_variant_matrix",
+          "selector": "#REV_REASON_TYPE_ID",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Each warning case option changes the visible/required fields in Section 2.",
+          "artifact_file": "runtime/portal_add_wr_mapper/20260520T132220Z_add_wr_0317120666/add_wr_option_variants.json",
+          "variants": [
+            {
+              "option_value": "13",
+              "option_label_vi": "Yeu cau doanh nghiep bao cao",
+              "option_label_en": "Request enterprise report",
+              "required_visible_fields": [
+                "REV_REASON_TYPE_ID",
+                "START_DATE",
+                "END_DATE",
+                "ALERT_DATE",
+                "REASON_REMOVAL"
+              ],
+              "optional_visible_fields": [
+                "SOURCE_VIOLATION",
+                "DECISION_VIOLATION",
+                "RECEIVED_VIOLATION"
+              ],
+              "hidden_fields": [
+                "ObjectOther_VIOLATION_ORG_ID",
+                "ObjectOther_DESCRIPTION",
+                "ObjectOtherFile"
+              ],
+              "fill_order": [
+                "#REV_REASON_TYPE_ID",
+                "#START_DATE",
+                "#END_DATE",
+                "#ALERT_DATE",
+                "#REASON_REMOVAL",
+                "#SOURCE_VIOLATION",
+                "#DECISION_VIOLATION",
+                "#RECEIVED_VIOLATION"
+              ]
+            },
+            {
+              "option_value": "14",
+              "option_label_vi": "Canh bao khac",
+              "option_label_en": "Other warning",
+              "required_visible_fields": [
+                "REV_REASON_TYPE_ID",
+                "REASON_REMOVAL"
+              ],
+              "optional_visible_fields": [
+                "SOURCE_VIOLATION",
+                "RECEIVED_VIOLATION"
+              ],
+              "hidden_fields": [
+                "ObjectOther_VIOLATION_ORG_ID",
+                "ObjectOther_DESCRIPTION",
+                "ObjectOtherFile",
+                "START_DATE",
+                "END_DATE",
+                "ALERT_DATE",
+                "DECISION_VIOLATION"
+              ],
+              "fill_order": [
+                "#REV_REASON_TYPE_ID",
+                "#REASON_REMOVAL",
+                "#SOURCE_VIOLATION",
+                "#RECEIVED_VIOLATION"
+              ]
+            },
+            {
+              "option_value": "24",
+              "option_label_vi": "Thong bao yeu cau doanh nghiep tam ngung/cham dut nganh nghe co dieu kien",
+              "option_label_en": "Notify enterprise to suspend/terminate conditional business line",
+              "required_visible_fields": [
+                "REV_REASON_TYPE_ID",
+                "REASON_REMOVAL"
+              ],
+              "optional_visible_fields": [
+                "SOURCE_VIOLATION",
+                "RECEIVED_VIOLATION"
+              ],
+              "hidden_fields": [
+                "ObjectOther_VIOLATION_ORG_ID",
+                "ObjectOther_DESCRIPTION",
+                "ObjectOtherFile",
+                "START_DATE",
+                "END_DATE",
+                "ALERT_DATE",
+                "DECISION_VIOLATION"
+              ],
+              "fill_order": [
+                "#REV_REASON_TYPE_ID",
+                "#REASON_REMOVAL",
+                "#SOURCE_VIOLATION",
+                "#RECEIVED_VIOLATION"
+              ]
+            }
+          ]
+        },
+        "warning_start_date_input": {
+          "type": "date_input_element",
+          "selector": "#START_DATE",
+          "required": true,
+          "confirmed": true,
+          "user_label_vi": "NgayBatDau_DATE",
+          "technical_class": "date field",
+          "purpose": "Fill start date in dd/MM/yyyy format"
+        },
+        "warning_end_date_input": {
+          "type": "date_input_element",
+          "selector": "#END_DATE",
+          "required": true,
+          "confirmed": true,
+          "user_label_vi": "NgayKetThuc_DATE",
+          "technical_class": "date field",
+          "purpose": "Fill end date in dd/MM/yyyy format"
+        },
+        "warning_alert_date_input": {
+          "type": "date_input_element",
+          "selector": "#ALERT_DATE",
+          "required": true,
+          "confirmed": true,
+          "user_label_vi": "NgayCanhBao_DATE",
+          "technical_class": "date field",
+          "purpose": "Fill portal warning date in dd/MM/yyyy format"
+        },
+        "warning_title_input": {
+          "type": "derived_field",
+          "selector": "#REV_REASON_TYPE_ID",
+          "required": false,
+          "confirmed": true,
+          "purpose": "No standalone title input observed. Portal derives title/content from warning_case_select and textareas."
+        },
+        "warning_description_input": {
+          "type": "textarea_element",
+          "selector": "#REASON_REMOVAL",
+          "required": true,
+          "confirmed": true,
+          "user_label_vi": "LyDo_CELL_01",
+          "technical_class": "text cell",
+          "purpose": "Fill specific reason/request content; required by portal; max 4000 characters"
+        },
+        "warning_source_violation_textarea": {
+          "type": "textarea_element",
+          "selector": "#SOURCE_VIOLATION",
+          "required": false,
+          "confirmed": true,
+          "user_label_vi": "CanCu_CELL_02",
+          "technical_class": "text cell",
+          "purpose": "Editable legal/source basis text in generated notice; max 1000 characters"
+        },
+        "warning_decision_violation_textarea": {
+          "type": "textarea_element",
+          "selector": "#DECISION_VIOLATION",
+          "required": false,
+          "confirmed": true,
+          "user_label_vi": "NoiDung_CELL_03",
+          "technical_class": "text cell",
+          "purpose": "Editable warning consequence text in generated notice; max 4000 characters"
+        },
+        "warning_received_violation_textarea": {
+          "type": "textarea_element",
+          "selector": "#RECEIVED_VIOLATION",
+          "required": false,
+          "confirmed": true,
+          "user_label_vi": "NoiNhan_CELL_04",
+          "technical_class": "text cell",
+          "purpose": "Editable recipient list text; max 1000 characters"
+        },
+        "warning_file_upload_input": {
+          "type": "ajax_upload_link_group",
+          "selector": "table.table a[data-ajax='true'][href*='/Uploader/UplodMultiple']",
+          "required": false,
+          "confirmed": true,
+          "purpose": "Upload links confirmed. Runtime upload controls are mapped in section_3_upload_* selectors."
+        },
+        "warning_attachment_count_inputs": {
+          "type": "numeric_input_group",
+          "selector": "input[name^='listAttachFia'][name$='.itemCount']",
+          "required": false,
+          "confirmed": true,
+          "purpose": "Count pages/files for evidence attachment rows"
+        },
+        "warning_save_draft_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": false,
+          "confirmed": false,
+          "purpose": "Save draft if portal supports draft"
+        },
+        "warning_submit_button": {
+          "type": "action_button",
+          "selector": "#btnSaveRemove",
+          "required": true,
+          "confirmed": true,
+          "user_label_vi": "LuuThongTin_BUTTON",
+          "technical_class": "action button",
+          "purpose": "Save ADD_WR form by calling JPostReg.CoreSubmit('create-form', event). Treat as live write action."
+        },
+        "section_2_warning_info": {
+          "type": "section_group",
+          "selector": "section.panel_custome:has(#REV_REASON_TYPE_ID)",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Section 2 contains all warning business info fields before save."
+        },
+        "section_2_required_flow": {
+          "type": "workflow_contract",
+          "selector": "#REV_REASON_TYPE_ID -> variant_required_fields(option_value) -> #REASON_REMOVAL",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Minimal required fill order is conditional by warning_case_select variant."
+        },
+        "section_2_validation_markers": {
+          "type": "validation_group",
+          "selector": "[data-valmsg-for='REV_REASON_TYPE_ID'], [data-valmsg-for='REASON_REMOVAL'], [data-valmsg-for='START_DATE'] (option 13), [data-valmsg-for='END_DATE'] (option 13), [data-valmsg-for='ALERT_DATE'] (option 13)",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Validation message slots for conditional required fields by option."
+        },
+        "section_3_attachments": {
+          "type": "section_group",
+          "selector": "li:has(input[name^='listAttachFia'])",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Section 3 contains attachment count inputs and upload links."
+        },
+        "section_3_upload_link_group": {
+          "type": "action_button_group",
+          "selector": "a[data-ajax='true'][href*='/Uploader/UplodMultiple']",
+          "required": false,
+          "confirmed": true,
+          "purpose": "Open upload modal/page for each attachment row."
+        },
+        "section_3_upload_runtime_surface": {
+          "type": "upload_runtime_surface",
+          "selector": "#createView",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Upload popup/runtime area is rendered inline in current page for ADD_WR."
+        },
+        "section_3_upload_runtime_observation": {
+          "type": "upload_runtime_observation",
+          "selector": "#createView",
+          "required": true,
+          "confirmed": true,
+          "artifact_summary_file": "runtime/portal_add_wr_mapper/20260520T163231Z_add_wr_0317120666/add_wr_upload_popup_map_summary.json",
+          "purpose": "Confirmed same upload runtime controls across ATTACH_1792,1793,1794,1795,1796,1797,1964."
+        },
+        "section_3_upload_file_input": {
+          "type": "file_input_element",
+          "selector": "#UploadedFiles",
+          "required": false,
+          "confirmed": true,
+          "purpose": "Choose PDF/image file for selected attachment row (mapped from ATTACH_1792 runtime)."
+        },
+        "section_3_upload_confirm_button": {
+          "type": "action_button",
+          "selector": "#Submit_btn",
+          "required": false,
+          "confirmed": true,
+          "purpose": "Confirm upload in inline upload runtime surface."
+        },
+        "section_3_upload_close_button": {
+          "type": "action_button",
+          "selector": "#Cancel_btn",
+          "required": false,
+          "confirmed": true,
+          "purpose": "Close upload runtime surface without submit."
+        },
+        "section_3_upload_operation_semantics": {
+          "type": "workflow_contract",
+          "selector": "evidence_upload_mode",
+          "required": true,
+          "confirmed": true,
+          "purpose": "upload_initial = first upload; add_file = append extra file to existing dossier evidence."
+        },
+        "section_3_upload_trace_contract": {
+          "type": "trace_contract",
+          "selector": "portal_action_logs + workflow_checkpoints + portal_evidence_uploads",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Every upload step must emit trace status success/failed with file name, upload intent, and checkpoint.",
+          "row_mapping_input_field": "evidence_files_by_row",
+          "row_mapping_syntax": "ATTACH_1792=>path1|path2 ;; ATTACH_1793=>path3",
+          "success_step_names": [
+            "evidence_upload_initial_registered",
+            "evidence_add_file_registered"
+          ],
+          "failure_signal": "dead_letters.reason=submit_queue_sqlite_failed OR portal worker checkpoint failed"
+        },
+        "section_3_attachment_rows": {
+          "type": "structured_row_map",
+          "required": false,
+          "confirmed": true,
+          "purpose": "Known row labels with count input selectors and upload entry IDs.",
+          "rows": [
+            {
+              "row_code": "ATTACH_1792",
+              "row_label_vi": "Ban an, quyet dinh cua Toa an",
+              "count_input_selector": "#NumberPage-1792",
+              "count_input_name": "listAttachFia[0].itemCount",
+              "upload_anchor_selector": "a[data-ajax-success*=\"multipleFiles_addMode(1792\"]",
+              "upload_file_input_selector": "#UploadedFiles",
+              "upload_confirm_button_selector": "#Submit_btn",
+              "upload_close_button_selector": "#Cancel_btn"
+            },
+            {
+              "row_code": "ATTACH_1793",
+              "row_label_vi": "Van ban cua co quan thi hanh an dan su",
+              "count_input_selector": "#NumberPage-1793",
+              "count_input_name": "listAttachFia[1].itemCount",
+              "upload_anchor_selector": "a[data-ajax-success*=\"multipleFiles_addMode(1793\"]",
+              "upload_file_input_selector": "#UploadedFiles",
+              "upload_confirm_button_selector": "#Submit_btn",
+              "upload_close_button_selector": "#Cancel_btn"
+            },
+            {
+              "row_code": "ATTACH_1794",
+              "row_label_vi": "Van ban cua co quan thue",
+              "count_input_selector": "#NumberPage-1794",
+              "count_input_name": "listAttachFia[2].itemCount",
+              "upload_anchor_selector": "a[data-ajax-success*=\"multipleFiles_addMode(1794\"]",
+              "upload_file_input_selector": "#UploadedFiles",
+              "upload_confirm_button_selector": "#Submit_btn",
+              "upload_close_button_selector": "#Cancel_btn"
+            },
+            {
+              "row_code": "ATTACH_1795",
+              "row_label_vi": "Van ban cua co quan cong an",
+              "count_input_selector": "#NumberPage-1795",
+              "count_input_name": "listAttachFia[3].itemCount",
+              "upload_anchor_selector": "a[data-ajax-success*=\"multipleFiles_addMode(1795\"]",
+              "upload_file_input_selector": "#UploadedFiles",
+              "upload_confirm_button_selector": "#Submit_btn",
+              "upload_close_button_selector": "#Cancel_btn"
+            },
+            {
+              "row_code": "ATTACH_1796",
+              "row_label_vi": "Ket luan cua co quan thanh tra",
+              "count_input_selector": "#NumberPage-1796",
+              "count_input_name": "listAttachFia[4].itemCount",
+              "upload_anchor_selector": "a[data-ajax-success*=\"multipleFiles_addMode(1796\"]",
+              "upload_file_input_selector": "#UploadedFiles",
+              "upload_confirm_button_selector": "#Submit_btn",
+              "upload_close_button_selector": "#Cancel_btn"
+            },
+            {
+              "row_code": "ATTACH_1797",
+              "row_label_vi": "Thong bao vi pham cua Phong Dang ky kinh doanh",
+              "count_input_selector": "#NumberPage-1797",
+              "count_input_name": "listAttachFia[5].itemCount",
+              "upload_anchor_selector": "a[data-ajax-success*=\"multipleFiles_addMode(1797\"]",
+              "upload_file_input_selector": "#UploadedFiles",
+              "upload_confirm_button_selector": "#Submit_btn",
+              "upload_close_button_selector": "#Cancel_btn"
+            },
+            {
+              "row_code": "ATTACH_1964",
+              "row_label_vi": "Khac",
+              "count_input_selector": "#NumberPage-1964",
+              "count_input_name": "listAttachFia[6].itemCount",
+              "upload_anchor_selector": "a[data-ajax-success*=\"multipleFiles_addMode(1964\"]",
+              "upload_file_input_selector": "#UploadedFiles",
+              "upload_confirm_button_selector": "#Submit_btn",
+              "upload_close_button_selector": "#Cancel_btn"
+            }
+          ]
+        },
+        "result_verify_gate": {
+          "type": "workflow_gate",
+          "selector": "pre_submit_checklist+post_submit_checklist",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Final verify contract before and after live submit. Keep false until post-submit real test confirms all checks.",
+          "stage_pre_submit": [
+            "Confirm BHS root is correct by ma_so_dn and ten_dn",
+            "Confirm warning_case_select option_value matches planned action",
+            "Confirm required fields by OPTION_VARIANT_FIELD_GATE are filled",
+            "Confirm attachment row code and evidence file path mapping"
+          ],
+          "stage_post_submit": [
+            "Return to warning list and confirm row count delta follows count_rule",
+            "Confirm newly added warning row identity by title/content/date",
+            "Capture screenshot/html checkpoint for proof",
+            "Write trace log with action_ref, checkpoint, and verification status"
+          ],
+          "count_rule_contract": "WR +1 | VIO = | REVO =",
+          "confirmed_by": "controlled_real_post_submit_verify",
+          "confirmed_at_utc": "2026-05-21T04:32:57.243601+00:00",
+          "confirmation_artifact_dir": "C:\\Users\\VAIAGENT\\OneDrive\\Documents\\AIAGENT-PROJECT\\business-violation-system\\runtime\\portal_submit_add_wr_controlled_verify\\20260521T043126Z_action_55_0317120666",
+          "confirmation_summary": {
+            "portal_action_id": 55,
+            "action_ref": "BHS_0317120666__PHASE_2__LANE_2D__STEP_2D_03__ACTION_00000055",
+            "ma_so_dn": "0317120666",
+            "post_submit_passed": true,
+            "row_count_delta": 1,
+            "expected_row_delta": 1,
+            "identity_match": true
+          }
+        },
+        "warning_result_row": {
+          "type": "table_row",
+          "selector": "section.panel-one-point > section.wrapper > section.panel_custome:nth-of-type(2) > div.panel-body > table.table > tbody > tr",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Verify newly added warning row"
+        }
+      },
+      "last_verified_run_dir": "C:\\Users\\VAIAGENT\\OneDrive\\Documents\\AIAGENT-PROJECT\\business-violation-system\\runtime\\portal_submit_add_wr_controlled_verify\\20260521T043126Z_action_55_0317120666"
+    },
+    "ADD_VIO": {
+      "label_vi": "Them thong bao vi pham",
+      "label_en": "Add Violation Notice",
+      "action_type": "add_violation_notice",
+      "portal_table": "violation_notice_list",
+      "status": "partially_confirmed_mapping",
+      "live_submit_enabled": false,
+      "count_rule": "WR = | VIO +1 | REVO =",
+      "last_observed": {
+        "ma_so_dn": "0313644161",
+        "detail_url_pattern": "/Home/DetailEnt/{enterprise_id}",
+        "create_url_pattern": "/EntViolation/Create/{enterprise_id}",
+        "form_selector": "form#create-form[action^='/EntViolation/Create/']",
+        "artifact_dir": "runtime/portal_add_vio_mapper/20260523T095729Z_add_vio_0313644161",
+        "observed_at_utc": "2026-05-23T09:57:50Z",
+        "live_submit_note": "Mapped ADD_VIO open form, variant gate REV_REASON_TYPE_ID=01, and child SOURCE_REV_ID options. Save/submit/upload were not clicked."
+      },
+      "required_payload_fields": [
+        "ma_so_dn",
+        "tieu_de",
+        "mo_ta",
+        "reviewed_warning_count_current",
+        "reviewed_violation_count_current",
+        "reviewed_revocation_count_current",
+        "expected_warning_count_after",
+        "expected_violation_count_after",
+        "expected_revocation_count_after"
+      ],
+      "selectors": {
+        "enterprise_search_input": {
+          "type": "input_element",
+          "selector": "#GDTCodeSearch",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Fill MSDN to open BHS root"
+        },
+        "enterprise_search_button": {
+          "type": "action_button",
+          "selector": "ul.list-info-input-detail > li:nth-of-type(5) > div.row > div.col-md-3:nth-of-type(3) > button.btn",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Click search after MSDN input"
+        },
+        "enterprise_result_name_link": {
+          "type": "clickable_element",
+          "selector": "table.table > tbody > tr > td:nth-of-type(3) > a",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Open enterprise detail root"
+        },
+        "violation_tab_or_section": {
+          "type": "selector_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Open violation notice area"
+        },
+        "add_violation_button": {
+          "type": "action_button",
+          "selector": "a.a-btn[href^='/EntViolation/Create/']",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Open add violation form from BHS detail bottom action bar"
+        },
+        "violation_create_form": {
+          "type": "form_element",
+          "selector": "form#create-form[action^='/EntViolation/Create/']",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Main ADD_VIO post form; live-write disabled until final review gate"
+        },
+        "violation_case_select": {
+          "type": "variant_gate_select_element",
+          "selector": "#REV_REASON_TYPE_ID",
+          "required": true,
+          "confirmed": true,
+          "user_label_vi": "TruongHopViPham_FIELD",
+          "technical_class": "variant gate field",
+          "purpose": "Parent field. Select one violation case before reading/filling child fields."
+        },
+        "violation_case_option_variants": {
+          "type": "option_variant_matrix",
+          "selector": "#REV_REASON_TYPE_ID",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Each ADD_VIO case option controls the visible required child fields in Section 2.",
+          "variants": [
+            {
+              "option_value": "01",
+              "option_label_vi": "v/v vi pham cua doanh nghiep thuoc truong hop phai thu hoi GCN DKDN",
+              "option_label_en": "Violation case requiring enterprise registration certificate revocation",
+              "required_visible_fields": [
+                "REV_REASON_TYPE_ID",
+                "SOURCE_REV_ID",
+                "START_DATE",
+                "END_DATE",
+                "ALERT_DATE",
+                "SOURCE_REVOCATION",
+                "REASON_REMOVAL",
+                "DECISION_VIOLATION"
+              ],
+              "optional_visible_fields": [
+                "RECEIVED_VIOLATION"
+              ],
+              "hidden_fields": [],
+              "allowed_basis_option_values": [
+                "001",
+                "002",
+                "034",
+                "045",
+                "011",
+                "067",
+                "068",
+                "069",
+                "070"
+              ],
+              "fill_order": [
+                "#REV_REASON_TYPE_ID",
+                "#SOURCE_REV_ID",
+                "#START_DATE",
+                "#END_DATE",
+                "#ALERT_DATE",
+                "#SOURCE_REVOCATION",
+                "#REASON_REMOVAL",
+                "#DECISION_VIOLATION",
+                "#RECEIVED_VIOLATION"
+              ]
+            }
+          ]
+        },
+        "violation_basis_select": {
+          "type": "select2_child_select_element",
+          "selector": "#SOURCE_REV_ID",
+          "visible_selector": "span.select2-selection[aria-labelledby='select2-SOURCE_REV_ID-container']",
+          "required": true,
+          "confirmed": true,
+          "visible_after": "#REV_REASON_TYPE_ID",
+          "user_label_vi": "CanCuViPham_FIELD",
+          "technical_class": "child select field",
+          "purpose": "Select legal violation basis after variant gate; observed values 001,002,034,045,011,067,068,069,070"
+        },
+        "violation_start_date_input": {
+          "type": "date_input_element",
+          "selector": "#START_DATE",
+          "required": true,
+          "confirmed": true,
+          "user_label_vi": "NgayBatDau_DATE",
+          "technical_class": "date field",
+          "purpose": "Fill start date in portal/effective dd/MM/yyyy format"
+        },
+        "violation_end_date_input": {
+          "type": "date_input_element",
+          "selector": "#END_DATE",
+          "required": true,
+          "confirmed": true,
+          "user_label_vi": "NgayKetThuc_DATE",
+          "technical_class": "date field",
+          "purpose": "Fill end date in portal/effective dd/MM/yyyy format"
+        },
+        "violation_alert_date_input": {
+          "type": "date_input_element",
+          "selector": "#ALERT_DATE",
+          "required": true,
+          "confirmed": true,
+          "user_label_vi": "NgayCanhBao_DATE",
+          "technical_class": "date field",
+          "purpose": "Fill system alert date in portal/effective dd/MM/yyyy format"
+        },
+        "violation_source_textarea": {
+          "type": "textarea_element",
+          "selector": "#SOURCE_REVOCATION",
+          "required": true,
+          "confirmed": true,
+          "user_label_vi": "CanCu_CELL_01",
+          "technical_class": "text cell",
+          "purpose": "Fill legal/source basis text; trace per action_ref and require user review"
+        },
+        "violation_reason_textarea": {
+          "type": "textarea_element",
+          "selector": "#REASON_REMOVAL",
+          "required": true,
+          "confirmed": true,
+          "user_label_vi": "LyDo_CELL_02",
+          "technical_class": "text cell",
+          "purpose": "Fill reason or specific reporting request text; this is a separate required portal textarea and must be traced per action_ref"
+        },
+        "violation_decision_textarea": {
+          "type": "textarea_element",
+          "selector": "#DECISION_VIOLATION",
+          "required": true,
+          "confirmed": true,
+          "user_label_vi": "NoiDung_CELL_03",
+          "technical_class": "text cell",
+          "purpose": "Fill violation decision/content text; trace per action_ref and require user review"
+        },
+        "violation_received_textarea": {
+          "type": "textarea_element",
+          "selector": "#RECEIVED_VIOLATION",
+          "required": false,
+          "confirmed": true,
+          "user_label_vi": "NoiNhan_CELL_04",
+          "technical_class": "text cell",
+          "purpose": "Fill recipient/received text when required by business case; trace if provided"
+        },
+        "violation_file_upload_input": {
+          "type": "file_input_element",
+          "selector": "",
+          "required": false,
+          "confirmed": false,
+          "purpose": "Upload PDF/evidence if required"
+        },
+        "violation_submit_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Submit violation notice after final review"
+        },
+        "violation_result_row": {
+          "type": "table_row",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Verify newly added violation row"
+        }
+      }
+    },
+    "ADD_REVO": {
+      "label_vi": "Them quyet dinh thu hoi",
+      "label_en": "Add Revocation Decision",
+      "action_type": "add_revocation_decision",
+      "portal_table": "revocation_decision_list",
+      "status": "needs_mapping",
+      "live_submit_enabled": false,
+      "count_rule": "WR = | VIO = | REVO +1",
+      "required_payload_fields": [
+        "ma_so_dn",
+        "tieu_de",
+        "mo_ta",
+        "reviewed_warning_count_current",
+        "reviewed_violation_count_current",
+        "reviewed_revocation_count_current",
+        "expected_warning_count_after",
+        "expected_violation_count_after",
+        "expected_revocation_count_after"
+      ],
+      "selectors": {
+        "enterprise_search_input": {
+          "type": "input_element",
+          "selector": "#GDTCodeSearch",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Fill MSDN to open BHS root"
+        },
+        "enterprise_search_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Click search after MSDN input"
+        },
+        "enterprise_result_name_link": {
+          "type": "clickable_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Open enterprise detail root"
+        },
+        "revocation_tab_or_section": {
+          "type": "selector_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Open revocation decision area"
+        },
+        "add_revocation_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Open add revocation form"
+        },
+        "revocation_title_input": {
+          "type": "input_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "user_label_vi": "TieuDe_FIELD_01",
+          "technical_class": "title field",
+          "purpose": "Fill revocation title"
+        },
+        "revocation_description_input": {
+          "type": "input_or_textarea_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "user_label_vi": "MoTa_CELL_01",
+          "technical_class": "text cell",
+          "purpose": "Fill revocation description"
+        },
+        "revocation_file_upload_input": {
+          "type": "file_input_element",
+          "selector": "",
+          "required": false,
+          "confirmed": false,
+          "user_label_vi": "TaiLieuDinhKem_UPLOAD",
+          "technical_class": "upload field",
+          "purpose": "Upload PDF/evidence if required"
+        },
+        "revocation_submit_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "user_label_vi": "LuuThongTin_BUTTON",
+          "technical_class": "action button",
+          "purpose": "Submit revocation decision after final review"
+        },
+        "revocation_result_row": {
+          "type": "table_row",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "user_label_vi": "KetQua_ROW_01",
+          "technical_class": "result row",
+          "purpose": "Verify newly added revocation row"
+        }
+      }
+    }
+  }
+}

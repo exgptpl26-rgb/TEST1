@@ -1,0 +1,4 @@
+packet_ref,ma_so_dn,hs_action_code,portal_row_label,row_code_internal,file_path,file_order_in_row,upload_mode,required_flag,review_status
+PKT001,0313644161,ADD_VIO,Van ban cua co quan thue,ATTACH_1794,data/INTAKE_FOLDER/upload_inbox/26.05.26__PKT001__THUE__001__cong-van-thue.pdf,1,upload_initial,yes,reviewed
+PKT001,0313644161,ADD_VIO,Van ban cua co quan thue,ATTACH_1794,data/INTAKE_FOLDER/upload_inbox/26.05.26__PKT001__THUE__002__phu-luc.pdf,2,add_file,yes,reviewed
+PKT001,0313644161,ADD_VIO,Khac,ATTACH_1964,data/INTAKE_FOLDER/upload_inbox/26.05.26__PKT001__KHAC__001__bo-sung.pdf,1,upload_initial,no,reviewed

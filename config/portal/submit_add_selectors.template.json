@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "status": "draft_mapping",
+  "comment_guide": [
+    "P2.1 ADD selector map for portal live submit.",
+    "Keep selectors user-readable and business-named.",
+    "Text input user-facing names should prefer the pattern <Meaning>_CELL_XX where live-mapped.",
+    "Click/select/date controls keep technical classes such as variant gate field, child select field, date field, and action button.",
+    "Do not enable live submit until every required selector is confirmed on the real portal.",
+    "If the ASPX portal changes state or selector, stop at checkpoint and mark needs_review."
+  ],
+  "safety": {
+    "live_submit_enabled": false,
+    "requires_human_final_review": true,
+    "retry_min": 3,
+    "retry_max": 5,
+    "retry_strategy": "restart_from_safe_root_then_replay_forward",
+    "avoid_browser_back_forward": true,
+    "fallback_order": [
+      "stop_at_checkpoint",
+      "refresh_from_safe_root",
+      "relogin_if_needed",
+      "manual_review"
+    ]
+  },
+  "lanes": {
+    "ADD_WR": {
+      "label_vi": "Them canh bao",
+      "label_en": "Add Warning",
+      "action_type": "add_alert",
+      "portal_table": "warning_list",
+      "status": "needs_mapping",
+      "live_submit_enabled": false,
+      "count_rule": "WR +1 | VIO = | REVO =",
+      "required_payload_fields": [
+        "ma_so_dn",
+        "tieu_de",
+        "reviewed_warning_count_current",
+        "reviewed_violation_count_current",
+        "reviewed_revocation_count_current",
+        "expected_warning_count_after",
+        "expected_violation_count_after",
+        "expected_revocation_count_after"
+      ],
+      "selectors": {
+        "enterprise_search_input": {
+          "type": "input_element",
+          "selector": "#GDTCodeSearch",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Fill MSDN to open BHS root"
+        },
+        "enterprise_search_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Click search after MSDN input"
+        },
+        "enterprise_result_name_link": {
+          "type": "clickable_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Open enterprise detail root"
+        },
+        "warning_tab_or_section": {
+          "type": "selector_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Open warning area"
+        },
+        "add_warning_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Open add warning form"
+        },
+        "warning_title_input": {
+          "type": "input_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Fill warning title"
+        },
+        "warning_description_input": {
+          "type": "input_or_textarea_element",
+          "selector": "",
+          "required": false,
+          "confirmed": false,
+          "purpose": "Fill warning description when portal has this field"
+        },
+        "warning_file_upload_input": {
+          "type": "file_input_element",
+          "selector": "",
+          "required": false,
+          "confirmed": false,
+          "purpose": "Upload PDF/evidence if required"
+        },
+        "warning_save_draft_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": false,
+          "confirmed": false,
+          "purpose": "Save draft if portal supports draft"
+        },
+        "warning_submit_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Submit warning after final review"
+        },
+        "warning_result_row": {
+          "type": "table_row",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Verify newly added warning row"
+        }
+      }
+    },
+    "ADD_VIO": {
+      "label_vi": "Them thong bao vi pham",
+      "label_en": "Add Violation Notice",
+      "action_type": "add_violation_notice",
+      "portal_table": "violation_notice_list",
+      "status": "needs_mapping",
+      "live_submit_enabled": false,
+      "count_rule": "WR = | VIO +1 | REVO =",
+      "required_payload_fields": [
+        "ma_so_dn",
+        "tieu_de",
+        "mo_ta",
+        "reviewed_warning_count_current",
+        "reviewed_violation_count_current",
+        "reviewed_revocation_count_current",
+        "expected_warning_count_after",
+        "expected_violation_count_after",
+        "expected_revocation_count_after"
+      ],
+      "selectors": {
+        "enterprise_search_input": {
+          "type": "input_element",
+          "selector": "#GDTCodeSearch",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Fill MSDN to open BHS root"
+        },
+        "enterprise_search_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Click search after MSDN input"
+        },
+        "enterprise_result_name_link": {
+          "type": "clickable_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Open enterprise detail root"
+        },
+        "violation_tab_or_section": {
+          "type": "selector_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Open violation notice area"
+        },
+        "add_violation_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Open add violation form"
+        },
+        "violation_title_input": {
+          "type": "input_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Fill violation title"
+        },
+        "violation_description_input": {
+          "type": "input_or_textarea_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Fill violation description"
+        },
+        "violation_file_upload_input": {
+          "type": "file_input_element",
+          "selector": "",
+          "required": false,
+          "confirmed": false,
+          "purpose": "Upload PDF/evidence if required"
+        },
+        "violation_submit_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Submit violation notice after final review"
+        },
+        "violation_result_row": {
+          "type": "table_row",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Verify newly added violation row"
+        }
+      }
+    },
+    "ADD_REVO": {
+      "label_vi": "Them quyet dinh thu hoi",
+      "label_en": "Add Revocation Decision",
+      "action_type": "add_revocation_decision",
+      "portal_table": "revocation_decision_list",
+      "status": "needs_mapping",
+      "live_submit_enabled": false,
+      "count_rule": "WR = | VIO = | REVO +1",
+      "required_payload_fields": [
+        "ma_so_dn",
+        "tieu_de",
+        "mo_ta",
+        "reviewed_warning_count_current",
+        "reviewed_violation_count_current",
+        "reviewed_revocation_count_current",
+        "expected_warning_count_after",
+        "expected_violation_count_after",
+        "expected_revocation_count_after"
+      ],
+      "selectors": {
+        "enterprise_search_input": {
+          "type": "input_element",
+          "selector": "#GDTCodeSearch",
+          "required": true,
+          "confirmed": true,
+          "purpose": "Fill MSDN to open BHS root"
+        },
+        "enterprise_search_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Click search after MSDN input"
+        },
+        "enterprise_result_name_link": {
+          "type": "clickable_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Open enterprise detail root"
+        },
+        "revocation_tab_or_section": {
+          "type": "selector_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Open revocation decision area"
+        },
+        "add_revocation_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Open add revocation form"
+        },
+        "revocation_title_input": {
+          "type": "input_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Fill revocation title"
+        },
+        "revocation_description_input": {
+          "type": "input_or_textarea_element",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Fill revocation description"
+        },
+        "revocation_file_upload_input": {
+          "type": "file_input_element",
+          "selector": "",
+          "required": false,
+          "confirmed": false,
+          "purpose": "Upload PDF/evidence if required"
+        },
+        "revocation_submit_button": {
+          "type": "action_button",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Submit revocation decision after final review"
+        },
+        "revocation_result_row": {
+          "type": "table_row",
+          "selector": "",
+          "required": true,
+          "confirmed": false,
+          "purpose": "Verify newly added revocation row"
+        }
+      }
+    }
+  }
+}

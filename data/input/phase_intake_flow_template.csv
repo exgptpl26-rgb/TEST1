@@ -1,0 +1,6 @@
+ma_so_dn,intake_flow_code,intake_business_code,intake_action_code,mixed_decision_code,source_ref,note,evidence_files
+0317120666,auto,,,,manual_input,auto routing from intake,
+0314304626,add,wr,,,manual_input,prepare add warning flow,evidence/sample_notice.pdf
+1101183545-001,del,revo,,,manual_input,prepare remove revocation flow,
+0301427204,info,,,,manual_input,info only no submit lane,
+0302441339,mixed,,,ADD_WR,manual_input,mixed lane resolved by selected action,evidence/sample_notice.pdf

@@ -1,0 +1,1 @@
+headroom-ai[proxy,code,memory]>=0.6.0

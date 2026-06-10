@@ -1,0 +1,219 @@
+{
+  "catalog_version": "1.0",
+  "principle": "Every operation must have trace log, checkpoint, fallback, and backup before moving to the next step.",
+  "supabase_runtime_requirements": [
+    {
+      "code": "REQ-001",
+      "name": "Supabase project",
+      "description": "A Supabase cloud project with PostgreSQL database enabled."
+    },
+    {
+      "code": "REQ-002",
+      "name": "Database connection string",
+      "description": "DB_URL in config/database.env, formatted as postgresql://postgres:<password>@db.<project>.supabase.co:5432/postgres or the Supabase Session pooler URI."
+    },
+    {
+      "code": "REQ-003",
+      "name": "Unified schema",
+      "description": "supabase_schema.sql must be executed in Supabase SQL Editor to create all core, workflow, portal-first, evidence, and admin view structures."
+    },
+    {
+      "code": "REQ-004",
+      "name": "Schema verification",
+      "description": "Schema execution must complete without errors and required tables/functions/views must exist before Python workers run."
+    },
+    {
+      "code": "REQ-005",
+      "name": "Python runtime",
+      "description": "Python virtual environment with packages from requirements.txt installed."
+    },
+    {
+      "code": "REQ-006",
+      "name": "Backup directory",
+      "description": "Local backups directory must be writable before commit operations."
+    }
+  ],
+  "input_sources": [
+    {
+      "code": "IN-MD",
+      "name": "Markdown file",
+      "handler": "workflow_runner.py",
+      "status": "implemented",
+      "pipeline": "Ingest -> Validate -> Backup -> Normalize -> Checkpoint -> Write Supabase -> Trace Output"
+    },
+    {
+      "code": "IN-XLSX",
+      "name": "Excel or CSV file",
+      "handler": "future:excel_import_worker.py",
+      "status": "planned",
+      "pipeline": "Ingest -> Validate -> Backup -> Normalize -> Checkpoint -> Write Supabase -> Trace Output"
+    },
+    {
+      "code": "IN-PORTAL",
+      "name": "External portal or website",
+      "handler": "playwright_automation.py / future:portal_worker.py",
+      "status": "partially_implemented",
+      "pipeline": "Ingest -> Validate -> Backup -> Normalize -> Checkpoint -> Write Supabase -> Trace Output"
+    },
+    {
+      "code": "IN-SWAGGER",
+      "name": "Manual entry through Swagger",
+      "handler": "api.py",
+      "status": "implemented",
+      "pipeline": "Validate -> Write Supabase -> Audit/Checkpoint where applicable"
+    },
+    {
+      "code": "IN-API",
+      "name": "External API or system",
+      "handler": "api.py / future source-specific worker",
+      "status": "planned",
+      "pipeline": "Ingest -> Validate -> Backup -> Normalize -> Checkpoint -> Write Supabase -> Trace Output"
+    }
+  ],
+  "operations": [
+    {
+      "code": "BIZ-001",
+      "name": "Company master data",
+      "user_name": "Ho so doanh nghiep",
+      "purpose": "Store and update company identity data.",
+      "supabase_structures": ["companies", "idx_companies_masodn", "trg_companies_updated_at"],
+      "python_entrypoints": ["api.py:/api/companies", "workflow_runner.py:ensure_company"],
+      "checkpoint": "workflow_checkpoints when imported by workflow_runner",
+      "trace_log": "backups/<run_id>/trace.log",
+      "fallback": "Rollback current row savepoint and write dead_letters",
+      "backup": "backups/<run_id>/db_before/companies.json"
+    },
+    {
+      "code": "BIZ-002",
+      "name": "Violation record",
+      "user_name": "Ghi nhan vi pham",
+      "purpose": "Store violation details linked to one company.",
+      "supabase_structures": ["violations", "idx_violations_company", "trg_violations_updated_at", "trg_violations_audit"],
+      "python_entrypoints": ["api.py:/api/violations", "workflow_runner.py:create_violation_if_present"],
+      "checkpoint": "workflow_checkpoints batch_item=write_supabase",
+      "trace_log": "backups/<run_id>/trace.log",
+      "fallback": "Rollback current row savepoint and write dead_letters",
+      "backup": "backups/<run_id>/db_before/violations.json"
+    },
+    {
+      "code": "BIZ-003",
+      "name": "Audit history",
+      "user_name": "Lich su thay doi",
+      "purpose": "Automatically record insert, update, and delete events for violations.",
+      "supabase_structures": ["audit_logs", "audit_violations", "trg_violations_audit"],
+      "python_entrypoints": ["api.py:/api/violations/{id}/logs"],
+      "checkpoint": "Database trigger writes audit history automatically",
+      "trace_log": "API/server log or workflow trace log depending on caller",
+      "fallback": "Violation write fails if audit trigger fails, preserving consistency",
+      "backup": "backups/<run_id>/db_before/audit_logs.json"
+    },
+    {
+      "code": "BIZ-004",
+      "name": "Company checkpoint snapshot",
+      "user_name": "Chup moc doi soat",
+      "purpose": "Capture the current violation state of a company for later comparison.",
+      "supabase_structures": ["checkpoints", "create_checkpoint", "compare_checkpoint"],
+      "python_entrypoints": ["api.py:/api/checkpoints/{company_id}", "playwright_automation.py:create_checkpoint"],
+      "checkpoint": "checkpoints table stores snapshot JSON",
+      "trace_log": "API/server log or portal worker trace log",
+      "fallback": "No data mutation outside snapshot insert",
+      "backup": "backups/<run_id>/db_before/checkpoints.json"
+    },
+    {
+      "code": "WF-001",
+      "name": "Source document registry",
+      "user_name": "Dang ky file nguon",
+      "purpose": "Record the input file, hash, metadata, and path for traceability.",
+      "supabase_structures": ["workflow_documents", "idx_workflow_documents_hash"],
+      "python_entrypoints": ["workflow_runner.py:create_workflow_document"],
+      "checkpoint": "batch_job checkpoint read_markdown",
+      "trace_log": "backups/<run_id>/trace.log",
+      "fallback": "Stop workflow if source document cannot be registered",
+      "backup": "Local copy of Markdown plus workflow_documents.json"
+    },
+    {
+      "code": "WF-002",
+      "name": "Batch job",
+      "user_name": "Lan chay import",
+      "purpose": "Represent one import run from a source file.",
+      "supabase_structures": ["batch_jobs", "idx_batch_jobs_status", "trg_batch_jobs_updated_at"],
+      "python_entrypoints": ["workflow_runner.py:create_batch_job", "workflow_runner.py:run_workflow"],
+      "checkpoint": "workflow_checkpoints entity_type=batch_job",
+      "trace_log": "backups/<run_id>/trace.log",
+      "fallback": "Final status becomes partial_success or failed when row-level errors occur",
+      "backup": "backups/<run_id>/db_before/batch_jobs.json"
+    },
+    {
+      "code": "WF-003",
+      "name": "Batch item",
+      "user_name": "Tung dong du lieu",
+      "purpose": "Represent one row in the import file with raw and normalized data.",
+      "supabase_structures": ["batch_items", "idx_batch_items_job_status", "idx_batch_items_masodn", "trg_batch_items_updated_at"],
+      "python_entrypoints": ["workflow_runner.py:create_batch_item"],
+      "checkpoint": "workflow_checkpoints entity_type=batch_item",
+      "trace_log": "backups/<run_id>/trace.log",
+      "fallback": "Row savepoint rollback and dead_letters record",
+      "backup": "backups/<run_id>/db_before/batch_items.json"
+    },
+    {
+      "code": "WF-004",
+      "name": "Portal action queue",
+      "user_name": "Hang doi thao tac portal",
+      "purpose": "Queue actions that a future Playwright worker will execute on the external portal.",
+      "supabase_structures": ["portal_actions", "idx_portal_actions_status", "idx_portal_actions_company", "trg_portal_actions_updated_at"],
+      "python_entrypoints": ["workflow_runner.py:create_portal_action", "future:portal_worker.py"],
+      "checkpoint": "workflow_checkpoints entity_type=portal_action",
+      "trace_log": "portal_action_logs and backups/<run_id>/trace.log",
+      "fallback": "Idempotency key prevents duplicate portal actions",
+      "backup": "backups/<run_id>/db_before/portal_actions.json"
+    },
+    {
+      "code": "WF-005",
+      "name": "Workflow checkpoint",
+      "user_name": "Moc trang thai workflow",
+      "purpose": "Store step-by-step progress of batch jobs, batch items, and portal actions.",
+      "supabase_structures": ["workflow_checkpoints", "add_workflow_checkpoint", "idx_workflow_checkpoints_entity"],
+      "python_entrypoints": ["workflow_runner.py:add_checkpoint"],
+      "checkpoint": "This is the checkpoint ledger",
+      "trace_log": "backups/<run_id>/trace.log",
+      "fallback": "Workflow step should stop if checkpoint cannot be written",
+      "backup": "backups/<run_id>/db_before/workflow_checkpoints.json"
+    },
+    {
+      "code": "WF-006",
+      "name": "Portal action log",
+      "user_name": "Trace thao tac portal",
+      "purpose": "Store detailed logs for portal actions, including request, response, screenshot, HTML, trace, and errors.",
+      "supabase_structures": ["portal_action_logs", "idx_portal_action_logs_action"],
+      "python_entrypoints": ["workflow_runner.py:add_portal_action_log", "future:portal_worker.py"],
+      "checkpoint": "Portal action checkpoints plus portal_action_logs",
+      "trace_log": "portal_action_logs",
+      "fallback": "Portal action status changes to retrying, needs_review, or failed",
+      "backup": "backups/<run_id>/db_before/portal_action_logs.json"
+    },
+    {
+      "code": "WF-007",
+      "name": "Portal snapshot evidence",
+      "user_name": "Bang chung man hinh portal",
+      "purpose": "Store references to screenshots, HTML snapshots, videos, and traces.",
+      "supabase_structures": ["portal_snapshots"],
+      "python_entrypoints": ["future:portal_worker.py"],
+      "checkpoint": "Portal checkpoint after each evidence capture",
+      "trace_log": "portal_action_logs",
+      "fallback": "Portal action moves to needs_review if evidence capture fails",
+      "backup": "backups/<run_id>/db_before/portal_snapshots.json"
+    },
+    {
+      "code": "WF-008",
+      "name": "Dead letter queue",
+      "user_name": "Hang doi loi can xu ly lai",
+      "purpose": "Store failed rows or failed portal actions for manual review and retry.",
+      "supabase_structures": ["dead_letters"],
+      "python_entrypoints": ["workflow_runner.py:run_workflow", "future:portal_worker.py"],
+      "checkpoint": "Failed workflow step writes dead_letters",
+      "trace_log": "backups/<run_id>/trace.log",
+      "fallback": "This is the fallback ledger",
+      "backup": "backups/<run_id>/db_before/dead_letters.json"
+    }
+  ]
+}

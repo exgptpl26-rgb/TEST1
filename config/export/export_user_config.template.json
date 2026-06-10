@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "paths": {
+    "default_output_dir": "export_files"
+  },
+  "naming": {
+    "append_workbook_name": "{date_prefix}.phase-3-enterprise-data-grouped.xlsx",
+    "new_workbook_name_with_run_ref": "{date_prefix}.phase-3-enterprise-data-grouped-{run_ref}.xlsx",
+    "new_workbook_name_without_run_ref": "{date_prefix}.phase-3-enterprise-data-grouped.xlsx"
+  },
+  "sorting": {
+    "enterprise_overview_order": [
+      "lock_status",
+      "post_inspection_status",
+      "enterprise_status",
+      "name_or_msdn"
+    ],
+    "detail_sheets_follow_overview_order": true
+  },
+  "excel": {
+    "include_search_index": true,
+    "search_index_max_text_chars": 600,
+    "highlight_attention_rows": true,
+    "auto_fit_columns": true,
+    "auto_fit_rows": true,
+    "preserve_wrap_text": true,
+    "freeze_overview_until_short_name": true,
+    "uniform_font_family": "Calibri",
+    "uniform_font_size": 9
+  }
+}

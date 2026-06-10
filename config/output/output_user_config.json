@@ -1,0 +1,22 @@
+{
+  "paths": {
+    "portal_output_root": "portal_outputs",
+    "runtime_root": "runtime",
+    "worker_input_dir": "runtime/worker_inputs",
+    "debug_profile_dir": "runtime/portal_chromium_profile",
+    "export_menu_path": "export_files/run_export_files.bat"
+  },
+  "phase_folders": {
+    "P1_SCRAPE": "PHASE_1_SCRAPE",
+    "P2_SAVE_PRINT": "PHASE_2_SAVE_PRINT",
+    "P3_SUBMIT_APPROVAL": "PHASE_3_SUBMIT_APPROVAL",
+    "P3_EXPORT": "PHASE_3_EXPORT"
+  },
+  "company_folder": {
+    "pattern": "MSDN_ENTERPRISE_NAME_SHORT_NAME",
+    "max_length": 120,
+    "ascii_safe": true,
+    "fallback_name": "UNKNOWN_COMPANY",
+    "fallback_short_name": "NO_SHORT_NAME"
+  }
+}

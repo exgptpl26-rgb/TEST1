@@ -1,0 +1,12 @@
+{
+  "ma_so_dn": "0313644161",
+  "operation_code": "ADD_VIO",
+  "agency_code": "THUE",
+  "submit_decision_code": "APPROVE",
+  "submit_leader_code": "LEADER_11",
+  "submit_note_text": "Doanh nghiệp vi phạm thuộc trường hợp quy định tại Điểm đ Khoản 1 Điều 212 Luật Doanh nghiệp ngày 17 tháng 06 năm 2020.\nKính trình lãnh đạo xem xét chấp thuận.",
+  "submit_lock_enterprise_expected": "true",
+  "submit_lock_child_expected": "",
+  "submit_print_dx_confirmed": "",
+  "submit_live_confirmed": ""
+}

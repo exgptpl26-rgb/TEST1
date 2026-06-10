@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "review": {
+    "default_limit": 15,
+    "default_output_format": "text",
+    "default_priority_filter": [
+      "critical",
+      "high",
+      "medium"
+    ],
+    "default_lane_filter": [],
+    "priority_order": [
+      "critical",
+      "high",
+      "medium",
+      "low"
+    ],
+    "behavior_tag_limit_per_enterprise": 5,
+    "global_behavior_summary_limit": 10,
+    "include_policy_queue": true,
+    "include_behavior_tags": true
+  }
+}

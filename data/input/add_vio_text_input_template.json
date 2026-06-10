@@ -1,0 +1,47 @@
+{
+  "comment_guide": {
+    "purpose_vi": "File nguồn để điền các ô text input trong phiên ADD_VIO/Create trên portal.",
+    "purpose_en": "Source file for portal ADD_VIO/Create text input cells.",
+    "review_rule_vi": "User phải review toàn bộ CELL trước khi Lưu thông tin/In dự thảo/Trình thật.",
+    "review_rule_en": "User must review all CELL values before Save/Print draft/Live submit.",
+    "portal_mapping": [
+      {
+        "cell_code": "CanCu_CELL_01",
+        "input_key": "violation_source_text",
+        "portal_field_vi": "Căn cứ",
+        "portal_selector": "#SOURCE_REVOCATION"
+      },
+      {
+        "cell_code": "LyDo_CELL_02",
+        "input_key": "violation_reason_text",
+        "portal_field_vi": "Lý do/Yêu cầu báo cáo cụ thể",
+        "portal_selector": "#REASON_REMOVAL"
+      },
+      {
+        "cell_code": "NoiDung_CELL_03",
+        "input_key": "violation_decision_text",
+        "portal_field_vi": "Nội dung",
+        "portal_selector": "#DECISION_VIOLATION"
+      },
+      {
+        "cell_code": "NoiNhan_CELL_04",
+        "input_key": "violation_received_text",
+        "portal_field_vi": "Nơi nhận",
+        "portal_selector": "#RECEIVED_VIOLATION"
+      }
+    ]
+  },
+  "ma_so_dn": "",
+  "operation_code": "ADD_VIO",
+  "case_code": "VPTH_LDN",
+  "basis_code": "",
+  "violation_start_date": "",
+  "violation_end_date": "",
+  "violation_alert_date": "",
+  "violation_source_text": "",
+  "violation_reason_text": "",
+  "violation_decision_text": "",
+  "violation_received_text": "",
+  "text_input_review_confirmed": "",
+  "reviewer_note": ""
+}

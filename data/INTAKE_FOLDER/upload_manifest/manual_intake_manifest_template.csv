@@ -1,0 +1,3 @@
+packet_ref,stored_file_name,stored_path,source_original_path,source_file_name,file_ext,file_size,file_hash_sha256,copy_mode,agency_short,source_note,copied_at_utc,intake_status
+PKT001,26.05.26__PKT001__THUE__001__cong-van-thue.pdf,data/INTAKE_FOLDER/upload_inbox/26.05.26__PKT001__THUE__001__cong-van-thue.pdf,C:\SOURCE\cong-van-thue.pdf,cong-van-thue.pdf,.pdf,,,manual,THUE,Nhap tay cho batch nho,,stored
+PKT001,26.05.26__PKT001__THUE__002__phu-luc.pdf,data/INTAKE_FOLDER/upload_inbox/26.05.26__PKT001__THUE__002__phu-luc.pdf,C:\SOURCE\phu-luc.pdf,phu-luc.pdf,.pdf,,,manual,THUE,Nhap tay cho batch nho,,stored

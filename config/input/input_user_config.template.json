@@ -1,0 +1,25 @@
+{
+  "paths": {
+    "input_user_root": "data/INPUT_USER",
+    "external_input_root": ""
+  },
+  "phase_folders": {
+    "P0_MASTER_WORKFLOW": "00_MASTER_WORKFLOW",
+    "P1_SCRAPE": "01_PHASE_SCRAPE",
+    "P1_5_PREPARE_INPUT": "02_PHASE_PREPARE_INPUT",
+    "P2_SUBMIT": "03_PHASE_SUBMIT",
+    "P3_EXPORT": "04_PHASE_EXPORT",
+    "REFERENCE_LEGACY": "90_REFERENCE_LEGACY"
+  },
+  "master_workbook": {
+    "file_name": "00_MASTER_CONTROL_WORKBOOK__P1_SCRAPE__P1_5_PREP__P2_SUBMIT__P3_EXPORT.xlsx",
+    "default_sheet": "01_QUEUE"
+  },
+  "follow_up_defaults": {
+    "vio_to_revo_wait_days_default": 10,
+    "eligible_vio_case_codes": [
+      "VPTH_LDN",
+      "VPTH_TA"
+    ]
+  }
+}

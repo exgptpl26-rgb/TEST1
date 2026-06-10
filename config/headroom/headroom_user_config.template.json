@@ -1,0 +1,59 @@
+{
+  "enabled": false,
+  "python_package": "headroom-ai[proxy,code,memory]",
+  "agent_default": "codex",
+  "workspace_root": ".",
+  "profile_default": "core",
+  "context_profiles": {
+    "core": {
+      "output_dir": "runtime/headroom",
+      "output_name": "project_context_pack_core.md",
+      "max_files": 6,
+      "max_chars_per_file": 4000,
+      "include_files": [
+        "README.md",
+        "PROJECT_SINGLE_SOURCE_OF_TRUTH.md",
+        "HANDOFF.md",
+        "config/CONFIG_GUIDE.md",
+        "data/INPUT_USER/README.md",
+        "PHASE_DISPATCHER_PLAYBOOK.md"
+      ],
+      "summary_lines": [
+        "START_PROJECT.bat la entrypoint chinh cho user.",
+        "00_MASTER workbook la control plane cho batch dang thao tac.",
+        "SQLite la system of record cho status, checkpoint, trace, queue, submit va verify.",
+        "P3 export sinh report user-facing tu SQLite, khong dung Excel lam database dai han.",
+        "Headroom mac dinh phai uu tien repo core compact context."
+      ]
+    },
+    "full": {
+      "output_dir": "runtime/headroom",
+      "output_name": "project_context_pack_full.md",
+      "max_files": 9,
+      "max_chars_per_file": 6000,
+      "include_files": [
+        "README.md",
+        "PROJECT_SINGLE_SOURCE_OF_TRUTH.md",
+        "HANDOFF.md",
+        "config/CONFIG_GUIDE.md",
+        "data/INPUT_USER/README.md",
+        "data/INPUT_USER/RUN_PROJECT_AND_INPUT_GUIDE.md",
+        "PHASE_DISPATCHER_PLAYBOOK.md",
+        "PHASE_2_SUBMIT_ONLINE_PLAYBOOK.md",
+        "PHASE1_TO_PHASE2_OPERATION_GUIDE.md"
+      ],
+      "summary_lines": [
+        "Profile nay dung khi user muon doc lai hoac doc sau hon.",
+        "Van chi doc tai lieu active, khong keo archive docs vao mac dinh.",
+        "SQLite van la status source; workbook va playbook chi la layer dieu khien/huong dan."
+      ]
+    }
+  },
+  "exclude_globs": [
+    "venv/**",
+    "backups/**",
+    "runtime/**",
+    "docs/ARCHIVE_CLEANUP_20260531/**",
+    "docs/ARCHIVE_CLEANUP_20260601/**"
+  ]
+}

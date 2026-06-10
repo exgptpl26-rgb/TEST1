@@ -1,0 +1,106 @@
+{
+  "directories": {
+    "upload_inbox": "data/INTAKE_FOLDER/upload_inbox",
+    "upload_manifest": "data/INTAKE_FOLDER/upload_manifest",
+    "upload_batches": "data/INTAKE_FOLDER/upload_batches",
+    "upload_archive": "data/INTAKE_FOLDER/upload_archive",
+    "upload_failed": "data/INTAKE_FOLDER/upload_failed"
+  },
+  "naming": {
+    "date_prefix_format": "%d.%m.%y",
+    "stored_file_name_pattern": "{date_prefix}__{packet_ref}__{agency_short}__{seq:03d}__{safe_original_name}{ext}"
+  },
+  "agency_aliases": {
+    "toa_an": "TOAAN",
+    "thi_hanh_an": "THIHANHAN",
+    "thue": "THUE",
+    "cong_an": "CONGAN",
+    "thanh_tra": "THANHTRA",
+    "dkkd": "DKKD",
+    "khac": "KHAC"
+  },
+  "file_name_signal_rules": {
+    "priority_order": [
+      "manual_portal_row_label",
+      "manual_agency_short",
+      "keyword_match",
+      "issuer_match",
+      "document_number_match",
+      "fallback_other"
+    ],
+    "keyword_rules": [
+      {
+        "match_any": ["toa an", "ban an", "quyet dinh cua toa an"],
+        "agency_short": "TOAAN",
+        "row_code_internal": "ATTACH_1792",
+        "portal_row_label_vi": "Ban an, quyet dinh cua Toa an"
+      },
+      {
+        "match_any": ["thi hanh an", "thi hanh an dan su"],
+        "agency_short": "THIHANHAN",
+        "row_code_internal": "ATTACH_1793",
+        "portal_row_label_vi": "Van ban cua co quan thi hanh an dan su"
+      },
+      {
+        "match_any": ["thue", "tcs", "chi cuc thue", "co quan thue"],
+        "agency_short": "THUE",
+        "row_code_internal": "ATTACH_1794",
+        "portal_row_label_vi": "Van ban cua co quan thue"
+      },
+      {
+        "match_any": ["cong an", "ca tp", "pc0"],
+        "agency_short": "CONGAN",
+        "row_code_internal": "ATTACH_1795",
+        "portal_row_label_vi": "Van ban cua co quan cong an"
+      },
+      {
+        "match_any": ["thanh tra", "ket luan thanh tra"],
+        "agency_short": "THANHTRA",
+        "row_code_internal": "ATTACH_1796",
+        "portal_row_label_vi": "Ket luan cua co quan thanh tra"
+      },
+      {
+        "match_any": ["dang ky kinh doanh", "dkkd", "thong bao vi pham"],
+        "agency_short": "DKKD",
+        "row_code_internal": "ATTACH_1797",
+        "portal_row_label_vi": "Thong bao vi pham cua Phong Dang ky kinh doanh"
+      }
+    ],
+    "fallback_other": {
+      "agency_short": "KHAC",
+      "row_code_internal": "ATTACH_1964",
+      "portal_row_label_vi": "Khac"
+    }
+  },
+  "batch_template": {
+    "file_name": "upload_batch_template.csv",
+    "columns": [
+      "packet_ref",
+      "ma_so_dn",
+      "hs_action_code",
+      "portal_row_label",
+      "row_code_internal",
+      "file_path",
+      "file_order_in_row",
+      "upload_mode",
+      "required_flag",
+      "review_status"
+    ]
+  },
+  "manual_manifest_template": {
+    "file_name": "manual_intake_manifest_template.csv"
+  },
+  "dialog": {
+    "supported_file_patterns": [
+      "*.pdf",
+      "*.doc",
+      "*.docx",
+      "*.xls",
+      "*.xlsx",
+      "*.csv",
+      "*.png",
+      "*.jpg",
+      "*.jpeg"
+    ]
+  }
+}

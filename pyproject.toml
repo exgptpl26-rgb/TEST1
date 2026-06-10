@@ -1,0 +1,19 @@
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+exclude = '''
+/(
+    \.git
+  | venv
+  | backups
+  | evidence
+)/
+'''
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = ["venv", "backups", "evidence"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

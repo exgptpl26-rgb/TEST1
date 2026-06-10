@@ -1,0 +1,4 @@
+interface:
+  display_name: "Portal Root Branch Leaf"
+  short_description: "Standardize portal naming into ROOT BRANCH LEAF"
+  default_prompt: "Use $portal-root-branch-leaf to classify portal nodes, aliases, selectors, and variant-gated fields."

@@ -1,0 +1,45 @@
+{
+  "version": "2026-05-29",
+  "purpose": "Context-aware ADD_WR date generation rules for 01_QUEUE.",
+  "default_rule_code": "PORTAL_DEFAULT",
+  "date_format": "dd/MM/yyyy",
+  "rules": {
+    "NO_DATE": {
+      "label_vi": "Không có ngày",
+      "label_en": "No date fields",
+      "description_vi": "Option/case này không có START_DATE/END_DATE/ALERT_DATE. Excel sẽ không cho nhập ngày."
+    },
+    "PORTAL_DEFAULT": {
+      "label_vi": "Giữ ngày mặc định trên portal",
+      "label_en": "Keep portal default dates",
+      "description_vi": "Không tự sinh ngày. Chỉ điền nếu user nhập rõ trong workbook."
+    },
+    "SOURCE_DATE_PLUS_10": {
+      "label_vi": "Từ ngày nguồn cộng 10 ngày",
+      "label_en": "Source date plus 10 days",
+      "description_vi": "Start/alert = ngày nguồn, due/end = ngày nguồn + 10 ngày.",
+      "start_date": {"source": "source_date"},
+      "due_date": {"source": "source_date", "add_days": 10},
+      "alert_date": {"source": "source_date"}
+    },
+    "SOURCE_DATE_PLUS_N": {
+      "label_vi": "Từ ngày nguồn cộng N ngày tùy chỉnh",
+      "label_en": "Source date plus custom N days",
+      "description_vi": "Start/alert = ngày nguồn, due/end = ngày nguồn + N ngày.",
+      "start_date": {"source": "source_date"},
+      "due_date": {"source": "source_date", "add_days_from_field": "warning_term_days_input"},
+      "alert_date": {"source": "source_date"}
+    },
+    "MANUAL_REQUIRED": {
+      "label_vi": "Bắt buộc nhập tay và review",
+      "label_en": "Manual dates required and reviewed",
+      "description_vi": "User phải nhập đủ ngày theo hồ sơ nguồn và review trước submit."
+    }
+  },
+  "case_defaults": {
+    "YCBC": "SOURCE_DATE_PLUS_10",
+    "YCDNBC": "SOURCE_DATE_PLUS_10",
+    "CBK": "NO_DATE",
+    "CB_KHAC": "NO_DATE"
+  }
+}
